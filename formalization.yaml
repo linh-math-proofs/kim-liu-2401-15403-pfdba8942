@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Linear extremal average degree for hypercube subdivisions"
+  description: "We answer Problem D of Kim, Liu, Tang, Wang, Yang, and Yang (J. Combin. Theory Ser. B 177 (2026), 67–104) in the negative: no function q(d) = o(d 2^d) guarantees a subdivision of the d-dimensional hypercube Q_d in every graph of average degree at least q(d). More generally, for every integer r ≥ 1 and every finite simple graph H on h ≥ 3 vertices with m = e(H) edges satisfying h^(3h) ≤ 2^(2rm), we construct a simple bipartite TH-free graph G on at most max(h − 1, ⌊m/3⌋) vertices with average degree d(G) ≥ 2^(−(r+5)) e(H), and extend this to every vertex count N ≥ |V(G)| with d(G_N) > 2^(−(r+6)) e(H) whenever H is connected. Specializing to H = Q_d with r = 3 gives bipartite TQ_d-free graphs with d(G_d) ≥ (1/512) d 2^d for all d ≥ 2, proving that the extremal average degree forcing a subdivision of Q_d is Θ(d 2^d), in contrast to Θ(2^d) for Q_d-minors. Specializing to r = ⌈3/γ⌉ extends Proposition 1.2 of Kim et al. from d(H) ≥ 128 log h to d(H) ≥ γ log₂ h for every constant γ > 0."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C83", "05C80"]
+
+sources:
+  - title: "Linear extremal average degree for hypercube subdivisions"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Extremal density for subdivisions with length or sparsity constraints"
+    authors:
+      - "Jaehoon Kim"
+      - "Hong Liu"
+      - "Yantao Tang"
+      - "Guanghui Wang"
+      - "Donglei Yang"
+      - "Fan Yang"
+    id: "arxiv:2401.15403"
+    type: "paper"
+    location: "https://arxiv.org/abs/2401.15403"
+    relationship: "background"
+    note: "Problem D (Section 1.3, arXiv:2401.15403v2; J. Combin. Theory Ser. B 177 (2026), 67–104, doi:10.1016/j.jctb.2025.11.001): asks whether for given d ∈ ℕ there exists q(d) = o(d 2^d) such that every graph with average degree at least q(d) contains a subdivision of Q_d. Disproved in full: the extremal average degree forcing a subdivision of Q_d is Θ(d 2^d). The companion Research Note also proves a master finite bipartite barrier (Theorem 1) extending Proposition 1.2 of the source paper from d(H) ≥ 128 log h to d(H) ≥ γ log₂ h for every constant γ > 0 (Corollary 3)."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Formalizes the exact negative answer to Problem D (¬ HypercubeSubdivisionProblem, with answer := false): there is no function q : ℕ → ℝ with q(d) = o(d 2^d) such that for every d ∈ ℕ and every finite nonempty simple graph G on Fin n, avgDegree G ≥ q(d) implies ContainsSubdivision G (hypercube d). Verified using only standard axioms (propext, Classical.choice, Quot.sound)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language model Gemini 4 Neon assisted with the proof, Lean formalization, and manuscript. The Lean proof of KimLiu2401.main_target was independently checked using only standard axioms. A standalone exact-arithmetic Python script provides supplementary sanity checks of small cases and rational inequalities."
+
+fidelity:
+  divergences: "The Lean development formalizes the exact target statement ¬ HypercubeSubdivisionProblem via the binomial-weighted Erdős–Rényi potential argument on SimpleGraph (Fin n) with n = d 2^(d−2), k = d 2^(d−2), and p = 1/256 for d ≥ 4 (proving exists_hypercube_subdivision_free with average degree at least (15/32768) d 2^d). The companion Research Note presents the streamlined fixed-edge-count bipartite pigeonhole formulation (Theorem 1 and Corollaries 2–3), which strengthens the constant to 1/512, constructs bipartite graphs directly for all d ≥ 2, extends to every vertex count N ≥ n(d), and establishes the general d(H) ≥ γ log₂ h barrier; those prose strengthenings are not separately formalized in Solution.lean."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "KimLiu2401"
+  statements:
+    - source: "Linear extremal average degree for hypercube subdivisions"
+      lean: "KimLiu2401.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
