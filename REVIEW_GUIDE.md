@@ -2,8 +2,9 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
-- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.25031499](https://doi.org/10.5281/zenodo.25031499)
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.25031498](https://doi.org/10.5281/zenodo.25031498)
 - **Source problem:** [arXiv:2401.15403](https://arxiv.org/abs/2401.15403)
+- **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
 ## 1. The trusted specification
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `KimLiu2401.main_target`
 - **Exported answer/definition(s):** `KimLiu2401.answer`
-- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
+- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
 
 ### Verbatim `Challenge.lean`
 
@@ -161,12 +162,13 @@ Total Lean source: **3 modules** (**903 lines**).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
+- **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
 ## 5. Trust base and axioms
 
 **Trusted:**
-- The Lean `4` kernel.
-- Mathlib and its dependencies pinned in `lake-manifest.json`.
+- The Lean `v4.35.0` kernel.
+- Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and its dependencies pinned in `lake-manifest.json`.
 - [`Challenge.lean`](Challenge.lean) and the Mathlib definitions it references.
 
 **Not trusted:** All proof modules (`Solution.lean` and helper modules) are compiled from source and checked by Lean's kernel.

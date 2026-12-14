@@ -10,11 +10,11 @@ authors:
 abstract: "We answer Problem D of Kim, Liu, Tang, Wang, Yang, and Yang (J. Combin. Theory Ser. B 177 (2026), 67–104) in the negative: no function q(d) = o(d 2^d) guarantees a subdivision of the d-dimensional hypercube Q_d in every graph of average degree at least q(d). More generally, for every integer r ≥ 1 and every finite simple graph H on h ≥ 3 vertices with m = e(H) edges satisfying h^(3h) ≤ 2^(2rm), we construct a simple bipartite TH-free graph G on at most max(h − 1, ⌊m/3⌋) vertices with average degree d(G) ≥ 2^(−(r+5)) e(H), and extend this to every vertex count N ≥ |V(G)| with d(G_N) > 2^(−(r+6)) e(H) whenever H is connected. Specializing to H = Q_d with r = 3 gives bipartite TQ_d-free graphs with d(G_d) ≥ (1/512) d 2^d for all d ≥ 2, proving that the extremal average degree forcing a subdivision of Q_d is Θ(d 2^d), in contrast to Θ(2^d) for Q_d-minors. Specializing to r = ⌈3/γ⌉ extends Proposition 1.2 of Kim et al. from d(H) ≥ 128 log h to d(H) ≥ γ log₂ h for every constant γ > 0."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942"
-date-released: "2026-12-11"
-doi: "10.5281/zenodo.25031499"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25031498"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25031499"
+    value: "10.5281/zenodo.25031498"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
