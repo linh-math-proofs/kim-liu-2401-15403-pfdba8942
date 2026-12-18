@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Overview: Linear extremal average degree for hypercube subdivisions},
+  pdfauthor={Linh V. H. Le}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Hypercube Subdivisions Require Linear Average Degree}\\[4pt]
+{\normalsize Linh V.\ H.\ Le \quad $\cdot$ \quad Problem~D of Kim, Liu, Tang, Wang, Yang, and Yang (\emph{JCTB} \textbf{177}, 2026)}
+\end{center}
+
+\medskip
+\noindent\textbf{Sharpest result.}
+Problem~D of Kim et al.\ (\texttt{arXiv:2401.15403}, \emph{J.\ Combin.\ Theory Ser.\ B} \textbf{177} (2026), 67--104) asks whether some average degree $q(d) = o(d 2^d)$ guarantees a subdivision of the hypercube $Q_d$. The answer is \textbf{no}: forcing $TQ_d$ requires average degree $\Theta(d 2^d)$, matching the Mader--Bollob\'as--Thomason upper bound and separating $Q_d$-subdivisions from $Q_d$-minors ($\Theta(2^d)$, Hendrey--Norin--Wood 2022) by a factor of $d$.
+
+Both the disproof and an arbitrary-$\gamma$ extension of Proposition~1.2 of Kim et al.\ follow from one finite bipartite criterion (\textbf{Theorem~1}), valid for every integer $r \ge 1$ and every $h$-vertex, $m$-edge graph $H$ ($h \ge 3$):
+\[
+  h^{3h} \le 2^{2rm}
+  \;\Longrightarrow\;
+  \exists\,\text{bipartite } TH\text{-free } G \text{ with } |V(G)| \le \max(h-1, \lfloor m/3 \rfloor) \text{ and } d(G) \ge 2^{-(r+5)} e(H).
+\]
+For connected $H$, disjoint copies plus isolated vertices lift the bound to all orders $N \ge |V(G)|$ at a factor-$2$ cost.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lXXl@{}}
+\toprule
+\textbf{Setting} & \textbf{Density regime} & \textbf{Host construction} & \textbf{Average degree} \\
+\midrule
+$Q_d$-minors (HNW 2022) & $d(Q_d) = d = \log_2 h$ & Minor extremal function & $\Theta(2^d)$ \\
+Kim et al.\ Prop.\ 1.2 & $d(H) \ge 128 \ln h$ & $G(A, B, \frac{1}{2})$ (Chernoff) & $\ge e(H)/40$ (misses $Q_d$) \\
+\textbf{Corollary~2 ($r = 3$, $Q_d$)} & $(2^d)^{3 \cdot 2^d} = 2^{6\, e(Q_d)}$ & $K_{u,v}$ ($d \le 170$) or uniform $M$-edge $G \subseteq K_{a,a}$ & $\ge \frac{1}{512} d 2^d$ ($\forall d \ge 2$) \\
+\textbf{Corollary~3 (any $\gamma > 0$)} & $d(H) \ge \gamma \log_2 h$ & $r = \lceil 3/\gamma \rceil$, density $2^{-(r+2)}$ & $\ge 2^{-\lceil 3/\gamma \rceil - 5} e(H)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{The prior barrier.}
+Proposition~1.2 of Kim et al.\ samples $G(A, B, 1/2)$ at fixed edge probability $1/2$. That density hits a hard wall: Riordan (2000) proved that for every constant $p > 1/4$, $G(2^d, p)$ asymptotically almost surely contains a spanning \emph{unsubdivided} $Q_d$.
+
+\noindent\textbf{The new move.}
+Lower the edge density inside $K_{a,a}$ ($a = \lfloor m/6 \rfloor$) to $D^{-1} = 2^{-(r+2)}$ ($1/32$ for $Q_d$) by setting $M = \lfloor a^2/D \rfloor$, dropping safely below $1/4$ while keeping $d(G) = M/a > 2^{-(r+5)} e(H)$ (for $3m \le 8Dh$, a balanced complete bipartite graph $K_{u,v}$ on $h-1$ vertices suffices directly). Replacing independent edges with uniform $M$-edge subgraphs of $K_{a,a}$ swaps Chernoff bounds for the exact hypergeometric ratio $\binom{a^2 - k}{M - k} / \binom{a^2}{M} \le (M/a^2)^k$. Combined with Jung's space bound ($k = m - 2a + h$ direct edges), cubing the union bound converts $h^{3h} \le 2^{2rm}$ into $h^h 2^{2a} \binom{m}{k} M^k < (a^2)^k$. As a byproduct, the logarithmic threshold parameter $c(\varepsilon)$ in Theorem~1.4 and Problem~C of Kim et al.\ must satisfy $c(\varepsilon) = O(1/\log(1/\varepsilon))$, and $c$ must depend on $\varepsilon$ in their Corollary~1.5.
+
+\noindent\textbf{Trust boundary.}
+The Research Note proof is purely finite combinatorics with zero external conjectures. Independently, the exact negative answer to Problem~D (\texttt{$\neg$ HypercubeSubdivisionProblem}) is computer-checked in Lean using standard axioms only (via a binomial-weighted potential variant on $d 2^{d-2}$ vertices with $p = 2^{-8}$ for $d \ge 4$, giving $d(G) \ge \frac{15}{32768} d 2^d$); the bipartite fixed-edge-count formulation, the $\frac{1}{512}$ constant, the $N$-vertex lift, and Corollary~3 are prose-only in the Research Note. Archive: \url{https://doi.org/10.5281/zenodo.25031499}. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000091&version=1}{\texttt{PALOMAR-2026-12-18-000091}}.
+
+\end{document}

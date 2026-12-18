@@ -4,6 +4,7 @@
 - **Repository:** <https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942>
 - **Source problem:** arXiv:2401.15403
 - **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25031498>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-18-000091](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000091&version=1)
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -176,7 +177,7 @@ In Theorem~1.4 and Problem~C of~\cite{KimEtAl2026}, the parameter $c = c(\vareps
 
 ## Verification and Acknowledgments
 
-The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25031499>.
+The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25031499>. The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-18-000091`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000091&version=1>).
 
 ## References
 
